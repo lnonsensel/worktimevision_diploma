@@ -1,0 +1,15 @@
+/* Используем те же стили, что и для CameraForm */
+@import '../settings/CameraForm.css';
+
+.radio-group {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-xs);
+}
+
+.radio-group label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-weight: normal;
+}

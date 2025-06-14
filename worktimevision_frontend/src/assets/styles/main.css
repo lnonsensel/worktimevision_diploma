@@ -1,0 +1,54 @@
+@import 'variables.css';
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  color: var(--text-primary);
+  background-color: #f5f7fa;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+  margin-bottom: var(--spacing-md);
+  color: var(--dark-color);
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-md);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-lg);
+}
+
+.dashboard-col {
+  background: white;
+  border-radius: var(--border-radius);
+  padding: var(--spacing-lg);
+  box-shadow: var(--box-shadow);
+}
+
+.dashboard-col.wide {
+  grid-column: span 2;
+}
+
+.error-message {
+  color: var(--danger-color);
+  margin-bottom: var(--spacing-md);
+  font-size: var(--font-size-sm);
+}

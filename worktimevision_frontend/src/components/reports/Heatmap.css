@@ -1,0 +1,20 @@
+.heatmap-container {
+  background: white;
+  border-radius: var(--border-radius);
+  padding: var(--spacing-lg);
+  box-shadow: var(--box-shadow);
+}
+
+.heatmap-legend {
+  display: flex;
+  align-items: center;
+  margin-top: var(--spacing-md);
+  gap: var(--spacing-sm);
+}
+
+.gradient-bar {
+  flex: 1;
+  height: 10px;
+  background: linear-gradient(to right, #f7fbff, #4292c6);
+  border-radius: 4px;
+}

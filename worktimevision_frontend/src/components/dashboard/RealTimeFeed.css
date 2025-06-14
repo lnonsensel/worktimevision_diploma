@@ -1,0 +1,53 @@
+.real-time-feed {
+  background: white;
+  border-radius: var(--border-radius);
+  padding: var(--spacing-lg);
+  box-shadow: var(--box-shadow);
+  height: 100%;
+}
+
+.real-time-feed h3 {
+  margin-bottom: var(--spacing-md);
+}
+
+.feed-container {
+  height: 300px;
+  overflow-y: auto;
+  border: 1px solid #eee;
+  border-radius: var(--border-radius);
+  padding: var(--spacing-sm);
+}
+
+.feed-item {
+  display: flex;
+  padding: var(--spacing-sm);
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.feed-item:last-child {
+  border-bottom: none;
+}
+
+.feed-time {
+  width: 70px;
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.feed-content {
+  flex: 1;
+}
+
+.feed-employee {
+  font-weight: 500;
+}
+
+.feed-activity {
+  color: var(--primary-color);
+  font-size: var(--font-size-sm);
+}
+
+.feed-camera {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+}

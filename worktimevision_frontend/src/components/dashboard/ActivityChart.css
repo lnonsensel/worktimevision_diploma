@@ -1,0 +1,35 @@
+.activity-chart {
+  background: white;
+  border-radius: var(--border-radius);
+  padding: var(--spacing-lg);
+  box-shadow: var(--box-shadow);
+}
+
+.activity-chart h3 {
+  margin-bottom: var(--spacing-lg);
+}
+
+.bar {
+  transition: all 0.3s ease;
+}
+
+.bar:hover {
+  opacity: 0.8;
+}
+
+.label {
+  font-size: var(--font-size-sm);
+  fill: var(--text-secondary);
+}
+
+.axis path,
+.axis line {
+  fill: none;
+  stroke: #ccc;
+  shape-rendering: crispEdges;
+}
+
+.axis text {
+  font-size: var(--font-size-sm);
+  fill: var(--text-secondary);
+}

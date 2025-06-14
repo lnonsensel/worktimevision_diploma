@@ -1,0 +1,125 @@
+.
+├── .gitignore
+├── docker-compose.yml
+├── file_tree.txt
+├── worktimevision_backend
+│   ├── .dockerignore
+│   ├── .env
+│   ├── Dockerfile
+│   ├── alembic.ini
+│   ├── app
+│   │   ├── __init__.py
+│   │   ├── db
+│   │   │   ├── __init__.py
+│   │   │   ├── alembic
+│   │   │   │   ├── README
+│   │   │   │   ├── env.py
+│   │   │   │   ├── script.py.mako
+│   │   │   │   └── versions
+│   │   │   │       └── 3411d47f1ee3_add_users_table.py
+│   │   │   ├── crud.py
+│   │   │   ├── database.py
+│   │   │   ├── env.py
+│   │   │   └── models.py
+│   │   ├── main.py
+│   │   ├── routes
+│   │   │   ├── __init__.py
+│   │   │   ├── actions.py
+│   │   │   ├── cameras.py
+│   │   │   ├── employees.py
+│   │   │   ├── reports.py
+│   │   │   └── users.py
+│   │   ├── schemas
+│   │   │   ├── __init__.py
+│   │   │   └── schemas.py
+│   │   ├── services
+│   │   │   ├── __init__.py
+│   │   │   ├── inference_service.py
+│   │   │   └── report_service.py
+│   │   └── utils
+│   │       ├── __init__.py
+│   │       ├── image_processing.py
+│   │       └── logger.py
+│   ├── database.env
+│   ├── requirements.txt
+│   ├── worktimevision.log
+│   └── yolo11n.pt
+└── worktimevision_frontend
+    ├── .dockerignore
+    ├── .env
+    ├── Dockerfile
+    ├── README.md
+    ├── nginx.conf
+    ├── package-lock.json
+    ├── package.json
+    ├── public
+    │   ├── Cctv.png
+    │   ├── favicon.ico
+    │   ├── favicon.png
+    │   ├── index.html
+    │   ├── logo192.png
+    │   ├── logo512.png
+    │   ├── manifest.json
+    │   └── robots.txt
+    ├── rmvd.txt
+    └── src
+        ├── App.css
+        ├── App.js
+        ├── App.jsx
+        ├── App.test.js
+        ├── api
+        │   ├── auth.js
+        │   ├── cameras.js
+        │   ├── employees.js
+        │   ├── index.js
+        │   └── reports.js
+        ├── assets
+        │   └── styles
+        │       ├── main.css
+        │       └── variables.css
+        ├── components
+        │   ├── common
+        │   │   ├── Button.css
+        │   │   ├── Button.jsx
+        │   │   ├── Header.css
+        │   │   ├── Header.jsx
+        │   │   ├── Layout.css
+        │   │   ├── Layout.jsx
+        │   │   ├── Sidebar.css
+        │   │   └── Sidebar.jsx
+        │   ├── dashboard
+        │   │   ├── ActivityChart.css
+        │   │   ├── ActivityChart.jsx
+        │   │   ├── KpiCard.css
+        │   │   ├── KpiCard.jsx
+        │   │   ├── RealTimeFeed.css
+        │   │   └── RealTimeFeed.jsx
+        │   ├── reports
+        │   │   ├── Heatmap.css
+        │   │   ├── Heatmap.jsx
+        │   │   ├── ReportGenerator.css
+        │   │   └── ReportGenerator.jsx
+        │   └── settings
+        │       ├── CameraForm.css
+        │       ├── CameraForm.jsx
+        │       ├── EmployeeForm.css
+        │       └── EmployeeForm.jsx
+        ├── context
+        │   └── AuthContext.jsx
+        ├── index.css
+        ├── index.js
+        ├── logo.svg
+        ├── pages
+        │   ├── Cameras.jsx
+        │   ├── Dashboard.jsx
+        │   ├── Employees.jsx
+        │   ├── Login.css
+        │   ├── Login.jsx
+        │   ├── Reports.jsx
+        │   ├── Settings.css
+        │   └── Settings.jsx
+        ├── reportWebVitals.js
+        ├── routes.js
+        └── setupTests.js
+
+22 directories, 100 files

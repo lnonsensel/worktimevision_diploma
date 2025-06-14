@@ -1,0 +1,32 @@
+services:
+  backend:
+    build: ./worktimevision_backend
+    container_name: worktimevision_backend
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    networks:
+      - app_network
+    env_file:
+      - "./worktimevision_backend/.env"
+  frontend:
+    build: ./worktimevision_frontend
+    ports:
+      - "3000:3000"
+    env_file:
+      - "./worktimevision_frontend/.env"
+  db:
+    image: postgres:14.18
+    container_name: postgres_db
+    env_file: database.env
+    ports:
+      - "5433:5432"
+    networks:
+      - app_network
+
+volumes:
+  postgres_data:
+
+networks:
+  app_network:
