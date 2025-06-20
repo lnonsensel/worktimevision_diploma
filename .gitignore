@@ -2,6 +2,7 @@ __pycache__/
 venv/
 *.env
 versions/
+*.avi
 
 node_modules/
 /.pnp

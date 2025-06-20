@@ -1,4 +1,3 @@
-# app/routes/reports.py
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 import app.schemas.schemas as schemas
@@ -9,11 +8,11 @@ from datetime import datetime
 
 router = APIRouter()
 
-@router.post("/reports/", response_model=schemas.Report)
+@router.post("/reports", response_model=schemas.Report)
 def create_report(report: schemas.ReportCreate, db: Session = Depends(get_db)):
     return crud.create_report(db, report)
 
-@router.get("/reports/", response_model=list[schemas.Report])
+@router.get("/reports", response_model=list[schemas.Report])
 def read_reports(skip: int = 0, limit: int = 100, db: Session = Depends(get_db)):
     return crud.get_reports(db, skip=skip, limit=limit)
 

@@ -1,15 +1,16 @@
-# app/routes/cameras.py - Роутер для работы с камерами
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 import app.schemas.schemas as schemas
 import app.db.crud as crud
 import app.db.models as models
 from app.db.database import get_db
-
+from app.services.inference_service import get_inference
 router = APIRouter()
 
 @router.post("/cameras/", response_model=schemas.Camera)
 def create_camera(camera: schemas.CameraCreate, db: Session = Depends(get_db)):
+    inference = get_inference()
+    inference.update_visions()
     return crud.create_camera(db, camera)
 
 @router.get("/cameras/", response_model=list[schemas.Camera])
@@ -29,7 +30,8 @@ def update_camera(
     camera: schemas.CameraCreate,
     db: Session = Depends(get_db)
 ):
-    print(camera)
+    inference = get_inference()
+    inference.update_visions()
     db_camera = crud.update_camera(db, camera_id, camera)
     if db_camera is None:
         raise HTTPException(status_code=404, detail="camera not found")
@@ -37,6 +39,8 @@ def update_camera(
 
 @router.delete("/cameras/{camera_id}")
 def delete_camera(camera_id: int, db: Session = Depends(get_db)):
+    inference = get_inference()
+    inference.update_visions()
     if not crud.delete_camera(db, camera_id):
         raise HTTPException(status_code=404, detail="Camera not found")
     return {"message": "Camera deleted"}

@@ -4,18 +4,19 @@ from fastapi import FastAPI, Depends, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 from app.db.database import create_db
-from app.services.inference_service import InferenceService
+from app.services.inference_service import get_inference
 from app.utils.logger import setup_logger
-from app.routes import cameras, employees, reports, actions, users
+from app.routes import cameras, employees, reports, actions, users, inference
 
 logger = setup_logger("main")
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     logger.info("Starting WorkTimeVision backend")
 
     engine = create_db()
-    InferenceService.load_models()
+    inference = get_inference()
     logger.info("AI models loaded successfully")
     
     yield
@@ -26,10 +27,11 @@ app = FastAPI(
     title="WorkTimeVision API",
     description="Backend для системы анализа рабочего времени сотрудников",
     version="1.0.0",
-    lifespan=lifespan
+    lifespan=lifespan,
+    redirect_slashes=False
 )
 
-# Настройка CORS
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -44,6 +46,7 @@ app.include_router(actions.router, prefix="/api/v1", tags=["Actions"])
 app.include_router(users.router, prefix="/api/v1", tags=["Users"])
 app.include_router(employees.router, prefix="/api/v1", tags=["Employees"])
 app.include_router(reports.router, prefix="/api/v1", tags=["Reports"])
+app.include_router(inference.router, prefix="/api/v1", tags=["Inference"])
 
 @app.get("/health", tags=["System"])
 async def health_check():

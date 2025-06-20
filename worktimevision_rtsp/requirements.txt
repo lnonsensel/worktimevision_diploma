@@ -1,0 +1,6 @@
+dpkt==1.9.8
+numpy==2.3.0
+opencv-python==4.11.0.86
+pillow==11.2.1
+pycairo==1.28.0
+PyGObject==3.50.0

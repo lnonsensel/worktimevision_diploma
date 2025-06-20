@@ -33,3 +33,79 @@
 2025-06-13 17:15:44,239 - inference - INFO - Classification model loaded
 2025-06-13 17:15:44,239 - main - INFO - AI models loaded successfully
 2025-06-13 17:16:44,689 - main - INFO - Shutting down application
+2025-06-20 18:50:42,863 - main - INFO - Starting WorkTimeVision backend
+2025-06-20 18:51:48,291 - main - INFO - Starting WorkTimeVision backend
+2025-06-20 18:55:41,124 - main - INFO - Starting WorkTimeVision backend
+2025-06-20 18:55:42,533 - main - INFO - AI models loaded successfully
+2025-06-20 19:00:25,738 - main - INFO - Shutting down application
+2025-06-20 19:00:31,775 - main - INFO - Starting WorkTimeVision backend
+2025-06-20 19:00:40,066 - main - INFO - AI models loaded successfully
+2025-06-20 19:03:28,852 - main - INFO - Shutting down application
+2025-06-20 19:03:33,956 - main - INFO - Starting WorkTimeVision backend
+2025-06-20 19:03:35,147 - main - INFO - AI models loaded successfully
+2025-06-20 19:04:54,292 - main - INFO - Shutting down application
+2025-06-20 19:04:58,026 - main - INFO - Starting WorkTimeVision backend
+2025-06-20 19:04:58,976 - main - INFO - AI models loaded successfully
+2025-06-20 19:05:20,043 - main - INFO - Shutting down application
+2025-06-20 19:05:24,776 - main - INFO - Starting WorkTimeVision backend
+2025-06-20 19:05:25,739 - main - INFO - AI models loaded successfully
+2025-06-20 19:06:32,358 - main - INFO - Shutting down application
+2025-06-20 19:06:36,209 - main - INFO - Starting WorkTimeVision backend
+2025-06-20 19:06:37,143 - main - INFO - AI models loaded successfully
+2025-06-20 19:07:01,669 - main - INFO - Shutting down application
+2025-06-20 19:07:07,334 - main - INFO - Starting WorkTimeVision backend
+2025-06-20 19:07:08,365 - main - INFO - AI models loaded successfully
+2025-06-20 19:08:29,283 - main - INFO - Shutting down application
+2025-06-20 19:08:34,811 - main - INFO - Starting WorkTimeVision backend
+2025-06-20 19:08:35,894 - main - INFO - AI models loaded successfully
+2025-06-20 19:09:28,964 - main - INFO - Starting WorkTimeVision backend
+2025-06-20 19:09:30,034 - main - INFO - AI models loaded successfully
+2025-06-20 19:11:56,232 - main - INFO - Starting WorkTimeVision backend
+2025-06-20 19:11:57,269 - main - INFO - AI models loaded successfully
+2025-06-20 19:12:41,467 - main - INFO - Shutting down application
+2025-06-20 19:12:45,013 - main - INFO - Starting WorkTimeVision backend
+2025-06-20 19:12:45,910 - main - INFO - AI models loaded successfully
+2025-06-20 19:14:01,053 - main - INFO - Starting WorkTimeVision backend
+2025-06-20 19:14:02,014 - main - INFO - AI models loaded successfully
+2025-06-20 19:15:28,211 - main - INFO - Starting WorkTimeVision backend
+2025-06-20 19:15:29,222 - main - INFO - AI models loaded successfully
+2025-06-20 19:15:44,219 - main - INFO - Starting WorkTimeVision backend
+2025-06-20 19:15:45,196 - main - INFO - AI models loaded successfully
+2025-06-20 19:16:22,325 - main - INFO - Shutting down application
+2025-06-20 19:17:08,701 - main - INFO - Starting WorkTimeVision backend
+2025-06-20 19:17:09,953 - main - INFO - AI models loaded successfully
+2025-06-20 19:52:40,556 - main - INFO - Starting WorkTimeVision backend
+2025-06-20 19:52:53,140 - main - INFO - AI models loaded successfully
+2025-06-20 19:53:01,265 - main - INFO - Shutting down application
+2025-06-20 19:53:53,453 - main - INFO - Starting WorkTimeVision backend
+2025-06-20 19:54:04,684 - main - INFO - AI models loaded successfully
+2025-06-20 19:55:25,951 - main - INFO - Starting WorkTimeVision backend
+2025-06-20 19:55:29,197 - main - INFO - AI models loaded successfully
+2025-06-20 19:57:32,748 - main - INFO - Shutting down application
+2025-06-20 19:59:32,152 - main - INFO - Starting WorkTimeVision backend
+2025-06-20 19:59:33,352 - main - INFO - AI models loaded successfully
+2025-06-20 19:59:45,882 - main - INFO - Shutting down application
+2025-06-20 20:00:34,887 - main - INFO - Starting WorkTimeVision backend
+2025-06-20 20:00:40,089 - main - INFO - AI models loaded successfully
+2025-06-20 20:01:14,310 - main - INFO - Shutting down application
+2025-06-20 20:05:17,196 - main - INFO - Starting WorkTimeVision backend
+2025-06-20 20:05:18,354 - main - INFO - AI models loaded successfully
+2025-06-20 20:05:38,776 - main - INFO - Shutting down application
+2025-06-20 20:07:11,677 - main - INFO - Starting WorkTimeVision backend
+2025-06-20 20:07:12,839 - main - INFO - AI models loaded successfully
+2025-06-20 20:07:30,858 - main - INFO - Shutting down application
+2025-06-20 20:11:54,810 - main - INFO - Starting WorkTimeVision backend
+2025-06-20 20:11:57,027 - main - INFO - AI models loaded successfully
+2025-06-20 20:13:31,082 - main - INFO - Shutting down application
+2025-06-20 20:14:27,116 - main - INFO - Starting WorkTimeVision backend
+2025-06-20 20:14:28,277 - main - INFO - AI models loaded successfully
+2025-06-20 20:19:22,333 - main - INFO - Starting WorkTimeVision backend
+2025-06-20 20:19:26,337 - main - INFO - AI models loaded successfully
+2025-06-20 20:31:50,023 - main - INFO - Starting WorkTimeVision backend
+2025-06-20 20:31:54,134 - main - INFO - AI models loaded successfully
+2025-06-20 20:38:04,013 - main - INFO - Starting WorkTimeVision backend
+2025-06-20 20:38:08,124 - main - INFO - AI models loaded successfully
+2025-06-20 20:38:53,646 - main - INFO - Shutting down application
+2025-06-20 20:39:34,501 - main - INFO - Starting WorkTimeVision backend
+2025-06-20 20:39:39,179 - main - INFO - AI models loaded successfully
+2025-06-20 20:48:13,377 - main - INFO - Shutting down application

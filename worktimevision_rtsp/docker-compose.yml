@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  rtsp-server-1:
+    build: .
+    environment:
+      - DEVICE_ID=./videos/example_1.avi  # Или путь к файлу
+      - FPS=10
+      - IMAGE_WIDTH=1280
+      - IMAGE_HEIGHT=720
+      - PORT=8554
+      - STREAM_URI=/stream1
+    ports:
+      - "10000:8554"
+    volumes:
+      - ./videos:/videos  # Для файловых источников
+
+  rtsp-server-2:
+    build: .
+    environment:
+      - DEVICE_ID=./videos/example_2.avi
+      - FPS=10
+      - IMAGE_WIDTH=1280
+      - IMAGE_HEIGHT=720
+      - PORT=8555
+      - STREAM_URI=/stream2
+    ports:
+      - "10001:8555"
+    volumes:
+      - ./videos:/videos
+
+  rtsp-server-3:
+    build: .
+    environment:
+      - DEVICE_ID=./videos/example_3.avi
+      - FPS=10
+      - IMAGE_WIDTH=1280
+      - IMAGE_HEIGHT=720
+      - PORT=8555
+      - STREAM_URI=/stream3
+    ports:
+      - "10002:8556"
+    volumes:
+      - ./videos:/videos

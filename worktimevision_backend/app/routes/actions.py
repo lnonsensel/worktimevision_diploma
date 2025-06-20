@@ -1,4 +1,3 @@
-# app/routes/actions.py - Роутер для работы с действиями сотрудников
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 import app.schemas.schemas as schemas
@@ -8,7 +7,7 @@ from datetime import datetime, timedelta
 
 router = APIRouter()
 
-@router.post("/actions/", response_model=schemas.Action)
+@router.post("/actions", response_model=schemas.Action)
 def create_action(action: schemas.ActionCreate, db: Session = Depends(get_db)):
     return crud.create_action(db, action)
 
@@ -24,7 +23,7 @@ def get_employee_actions(
 @router.get("/actions/activity/{employee_id}", response_model=schemas.ActivityReport)
 def get_employee_activity(
     employee_id: int,
-    period: str = "daily",  # daily, weekly, monthly
+    period: str = "daily",
     db: Session = Depends(get_db)
 ):
     activity_data = crud.calculate_employee_activity(db, employee_id, period)

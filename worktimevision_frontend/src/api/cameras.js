@@ -2,7 +2,7 @@ import api from './index';
 
 export const getCameras = async () => {
   try {
-    const response = await api.get('/api/v1/cameras');
+    const response = await api.get('/api/v1/cameras/');
     return response.data;
   } catch (error) {
     console.error('Error fetching cameras:', error);

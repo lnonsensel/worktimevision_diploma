@@ -1,34 +1,64 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { getEmployeeActivity } from '../api/employees';
+import { getCameras } from '../api/cameras';
 import Layout from '../components/common/Layout';
 import KpiCard from '../components/dashboard/KpiCard';
 import ActivityChart from '../components/dashboard/ActivityChart';
 import RealTimeFeed from '../components/dashboard/RealTimeFeed';
+import CameraSelector from '../components/common/CameraSelector';
 
 const Dashboard = ({title}) => {
   const { user } = useAuth();
   const [activityData, setActivityData] = useState(null);
+  const [cameras, setCameras] = useState([]);
+  const [selectedCamera, setSelectedCamera] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [camerasLoading, setCamerasLoading] = useState(true);
 
   useEffect(() => {
+    let isMounted = true;
+    
     const fetchData = async () => {
       try {
-        // В реальной системе здесь будет ID текущего пользователя
-        const data = await getEmployeeActivity(1, 'daily');
-        setActivityData(data);
+        const [activity, cameras] = await Promise.all([
+          getEmployeeActivity(1, 'daily'),
+          getCameras()
+        ]);
+        
+        if (isMounted) {
+          setActivityData(activity);
+          setCameras(cameras);
+          if (cameras.length > 0) {
+            setSelectedCamera(cameras[0].id);
+          }
+          setCamerasLoading(false);
+        }
       } catch (error) {
         console.error('Ошибка загрузки данных:', error);
+        if (isMounted) {
+          setCamerasLoading(false);
+        }
       } finally {
-        setLoading(false);
+        if (isMounted) {
+          setLoading(false);
+        }
       }
     };
 
     fetchData();
+    
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
+  const handleCameraChange = (cameraId) => {
+    setSelectedCamera(cameraId);
+  };
+
   if (loading) {
-    return <div>Загрузка данных...</div>;
+    return <div className="loading-screen">Загрузка данных...</div>;
   }
 
   return (
@@ -60,7 +90,21 @@ const Dashboard = ({title}) => {
         </div>
         
         <div className="dashboard-col">
-          <RealTimeFeed />
+          <div className="camera-section">
+            <CameraSelector 
+              cameras={cameras} 
+              selectedCamera={selectedCamera}
+              onSelect={handleCameraChange} 
+              isLoading={camerasLoading}
+            />
+            {selectedCamera ? (
+              <RealTimeFeed key={selectedCamera} cameraId={selectedCamera} />
+            ) : (
+              <div className="no-camera-selected">
+                <p>Выберите камеру для просмотра потока</p>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </>

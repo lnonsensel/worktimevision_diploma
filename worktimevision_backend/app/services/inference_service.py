@@ -1,58 +1,48 @@
-# app/services/inference_service.py - Сервис ИИ-обработки
-import cv2
-import torch
-import numpy as np
-from app.utils.image_processing import anonymize_face
 from app.utils.logger import setup_logger
-from datetime import datetime
-from ultralytics import YOLO
-
+from app.services.nn.worktimevision import WorkTimeVisionAI
+from app.db.database import get_db
+from app.db.crud import get_cameras, get_camera
 
 logger = setup_logger("inference")
 
 class InferenceService:
-    models = {}
+    def __init__(self):
+        self.visions: dict[int, WorkTimeVisionAI] = {}
+        self.update_visions()
+
+    def update_visions(self):
+        init_db = get_db()
+        cameras = get_cameras(next(init_db))
+        self.cameras = {camera.id:camera for camera in cameras}
+        for camera in cameras:
+            if self.visions.get(camera.id) is None:
+                self.visions[camera.id] = WorkTimeVisionAI(camera.rtsp_url, use_boxes=False, use_heatmap=False)
+            elif camera.rtsp_url != self.visions[camera.id].rtsp_url:
+                self.visions[camera.id] = WorkTimeVisionAI(camera.rtsp_url, use_boxes=False, use_heatmap=False)
+        visions_keys = list(self.visions.keys())
+        for vision_key in visions_keys:
+            if self.cameras.get(vision_key) is None:
+                self.visions.pop(vision_key)
+
+    def get_camera(self, camera_id: int):
+        db = next(get_db())
+        return get_camera(db, camera_id)
     
-    @classmethod
-    def load_models(cls):
-        """Загрузка предварительно обученных моделей"""
-        # Загрузка моделей (в реальной системе пути к моделям из конфига)
-        cls.models['detection'] = YOLO('yolo11n.pt')
-        logger.info("Detection model loaded")
+    def get_vision(self, camera_id: int, use_boxes: bool, use_heatmap: bool):
+        camera = self.get_camera(camera_id)
+        if camera is None:
+            return
+        vision = self.visions[camera_id]
+        vision.use_boxes = use_boxes
+        vision.use_heatmap = use_heatmap
+
+        frame_generator = vision.get_proceeded_cam_view()
         
-        # Здесь должна быть загрузка модели классификации состояний
-        # cls.models['classification'] = torch.load('resnet50.pth')
-        logger.info("Classification model loaded")
-    
-    @staticmethod
-    def process_frame(frame, anonymize=True):
-        """Обработка одного кадра"""
-        if not InferenceService.models:
-            raise RuntimeError("Models not loaded")
-        
-        # Детекция людей
-        results = InferenceService.models['detection'](frame)
-        detections = results.xyxy[0].cpu().numpy()
-        
-        processed_data = []
-        for det in detections:
-            x1, y1, x2, y2, conf, cls_id = det[:6]
-            if int(cls_id) == 0:  # Класс 'person' в YOLO
-                # Вырезаем область с человеком
-                person_roi = frame[int(y1):int(y2), int(x1):int(x2)]
-                
-                # Классификация состояния (заглушка)
-                state = "working"  # Реальная классификация здесь
-                
-                # Анонимизация при необходимости
-                if anonymize:
-                    frame = anonymize_face(frame, (int(x1), int(y1), int(x2), int(y2)))
-                
-                processed_data.append({
-                    "timestamp": datetime.utcnow(),
-                    "bbox": [x1, y1, x2, y2],
-                    "state": state,
-                    "confidence": float(conf)
-                })
-        
-        return frame, processed_data
+        return frame_generator
+
+inference = None
+def get_inference() -> InferenceService:
+    global inference
+    if inference is None:
+        inference = InferenceService()
+    return inference

@@ -7,11 +7,11 @@ from app.db.database import get_db
 
 router = APIRouter()
 
-@router.post("/employees/", response_model=schemas.Employee)
+@router.post("/employees", response_model=schemas.Employee)
 def create_employee(employee: schemas.EmployeeCreate, db: Session = Depends(get_db)):
     return crud.create_employee(db, employee)
 
-@router.get("/employees/", response_model=list[schemas.Employee])
+@router.get("/employees", response_model=list[schemas.Employee])
 def read_employees(skip: int = 0, limit: int = 100, db: Session = Depends(get_db)):
     return crud.get_employees(db, skip=skip, limit=limit)
 

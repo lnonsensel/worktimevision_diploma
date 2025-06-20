@@ -1,0 +1,31 @@
+/* Добавляем стили для секции с камерой */
+.camera-section {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.no-cameras {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #666;
+  font-style: italic;
+}
+
+/* Адаптация под мобильные устройства */
+@media (max-width: 768px) {
+  .dashboard-grid {
+    flex-direction: column;
+  }
+  
+  .dashboard-col {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+  
+  .dashboard-col.wide {
+    order: -1;
+  }
+}

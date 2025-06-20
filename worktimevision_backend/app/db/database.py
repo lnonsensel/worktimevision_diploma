@@ -13,6 +13,8 @@ Base = declarative_base()
 SessionLocal = None
 def create_db():
     global SessionLocal
+    global engine
+    global engine_backup
     try:
         Base.metadata.create_all(bind=engine)
     except Exception as e:

@@ -1,9 +1,8 @@
 .
 ├── .dockerignore
 ├── .env
+├── Dockerfile
 ├── README.md
-├── cameras.py
-├── employees.py
 ├── file_tree.txt
 ├── nginx.conf
 ├── package-lock.json
@@ -17,67 +16,64 @@
 │   ├── logo512.png
 │   ├── manifest.json
 │   └── robots.txt
-├── reports.py
-├── rmvd.txt
-├── src
-│   ├── App.css
-│   ├── App.js
-│   ├── App.jsx
-│   ├── App.test.js
-│   ├── api
-│   │   ├── auth.js
-│   │   ├── cameras.js
-│   │   ├── employees.js
-│   │   ├── index.js
-│   │   └── reports.js
-│   ├── assets
-│   │   └── styles
-│   │       ├── main.css
-│   │       └── variables.css
-│   ├── components
-│   │   ├── common
-│   │   │   ├── Button.css
-│   │   │   ├── Button.jsx
-│   │   │   ├── Header.css
-│   │   │   ├── Header.jsx
-│   │   │   ├── Layout.css
-│   │   │   ├── Layout.jsx
-│   │   │   ├── Sidebar.css
-│   │   │   └── Sidebar.jsx
-│   │   ├── dashboard
-│   │   │   ├── ActivityChart.css
-│   │   │   ├── ActivityChart.jsx
-│   │   │   ├── KpiCard.css
-│   │   │   ├── KpiCard.jsx
-│   │   │   ├── RealTimeFeed.css
-│   │   │   └── RealTimeFeed.jsx
-│   │   ├── reports
-│   │   │   ├── Heatmap.css
-│   │   │   ├── Heatmap.jsx
-│   │   │   ├── ReportGenerator.css
-│   │   │   └── ReportGenerator.jsx
-│   │   └── settings
-│   │       ├── CameraForm.css
-│   │       ├── CameraForm.jsx
-│   │       ├── EmployeeForm.css
-│   │       └── EmployeeForm.jsx
-│   ├── context
-│   │   └── AuthContext.jsx
-│   ├── index.css
-│   ├── index.js
-│   ├── logo.svg
-│   ├── pages
-│   │   ├── Cameras.jsx
-│   │   ├── Dashboard.jsx
-│   │   ├── Employees.jsx
-│   │   ├── Login.css
-│   │   ├── Login.jsx
-│   │   ├── Reports.jsx
-│   │   ├── Settings.css
-│   │   └── Settings.jsx
-│   ├── reportWebVitals.js
-│   ├── routes.js
-│   └── setupTests.js
-└── users.py
+└── src
+    ├── App.css
+    ├── App.js
+    ├── App.jsx
+    ├── App.test.js
+    ├── api
+    │   ├── auth.js
+    │   ├── cameras.js
+    │   ├── employees.js
+    │   ├── index.js
+    │   └── reports.js
+    ├── assets
+    │   └── styles
+    │       ├── main.css
+    │       └── variables.css
+    ├── components
+    │   ├── common
+    │   │   ├── Button.css
+    │   │   ├── Button.jsx
+    │   │   ├── Header.css
+    │   │   ├── Header.jsx
+    │   │   ├── Layout.css
+    │   │   ├── Layout.jsx
+    │   │   ├── Sidebar.css
+    │   │   └── Sidebar.jsx
+    │   ├── dashboard
+    │   │   ├── ActivityChart.css
+    │   │   ├── ActivityChart.jsx
+    │   │   ├── KpiCard.css
+    │   │   ├── KpiCard.jsx
+    │   │   ├── RealTimeFeed.css
+    │   │   └── RealTimeFeed.jsx
+    │   ├── reports
+    │   │   ├── Heatmap.css
+    │   │   ├── Heatmap.jsx
+    │   │   ├── ReportGenerator.css
+    │   │   └── ReportGenerator.jsx
+    │   └── settings
+    │       ├── CameraForm.css
+    │       ├── CameraForm.jsx
+    │       ├── EmployeeForm.css
+    │       └── EmployeeForm.jsx
+    ├── context
+    │   └── AuthContext.jsx
+    ├── index.css
+    ├── index.js
+    ├── logo.svg
+    ├── pages
+    │   ├── Cameras.jsx
+    │   ├── Dashboard.jsx
+    │   ├── Employees.jsx
+    │   ├── Login.css
+    │   ├── Login.jsx
+    │   ├── Reports.jsx
+    │   ├── Settings.css
+    │   └── Settings.jsx
+    ├── reportWebVitals.js
+    ├── routes.js
+    └── setupTests.js
 
-12 directories, 68 files
+12 directories, 64 files
