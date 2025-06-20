@@ -3,6 +3,7 @@ venv/
 *.env
 versions/
 *.avi
+*pth
 
 node_modules/
 /.pnp
