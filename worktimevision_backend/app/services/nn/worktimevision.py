@@ -2,7 +2,7 @@ import torchvision.transforms as T
 import torch
 import cv2
 import numpy as np
-from app.services.nn.nn_open import open_resnet_model
+from app.services.nn.nn_open import get_model
 from app.services.nn import config
 from app.services.nn.rtsp_client import RTSPClient
 import albumentations as A
@@ -20,7 +20,7 @@ class WorkTimeVisionAI:
                  ):
         self.labels_captions = config.labels_captions
         self.colors = config.colors
-        self.model = config.model
+        self.model = get_model()
         self.rtsp_url = camera_rtsp
         self.rtsp_client = RTSPClient(camera_rtsp)
         self.score_min = score_min

@@ -4,7 +4,7 @@ services:
   rtsp-server-1:
     build: .
     environment:
-      - DEVICE_ID=./videos/example_1.avi  # Или путь к файлу
+      - DEVICE_ID=./videos/example_1.avi
       - FPS=10
       - IMAGE_WIDTH=1280
       - IMAGE_HEIGHT=720
@@ -13,7 +13,7 @@ services:
     ports:
       - "10000:8554"
     volumes:
-      - ./videos:/videos  # Для файловых источников
+      - ./videos:/videos
 
   rtsp-server-2:
     build: .

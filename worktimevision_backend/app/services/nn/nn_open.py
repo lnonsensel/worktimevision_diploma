@@ -6,7 +6,7 @@ from torchvision.models.detection import (
     fasterrcnn_resnet50_fpn,
     FasterRCNN_ResNet50_FPN_Weights,
 )
-from app.services.nn.config import models_path
+from app.services.nn.config import models_path, model_name
 import os
 
 def open_resnet_model(
@@ -43,3 +43,14 @@ def open_resnet_model(
     
     model.to(device)
     return model
+
+model = None
+def get_model():
+    from app.services.nn.nn_open import open_resnet_model
+    import torch
+    global model
+    if model is None:
+        model = open_resnet_model(model_name, use_v1=False)
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        model.to(device)
+        model.eval()

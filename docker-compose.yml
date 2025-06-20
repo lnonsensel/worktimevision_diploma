@@ -2,10 +2,11 @@ services:
   backend:
     build: ./worktimevision_backend
     container_name: worktimevision_backend
+    depends_on:
+      - rtsp_servers
+      - db
     ports:
       - "8000:8000"
-    depends_on:
-      - db
     networks:
       - app_network
     env_file:
@@ -40,6 +41,11 @@ services:
       - app_network
     volumes:
       - postgres_data:/var/lib/postgresql/data
+
+  rtsp_servers:
+    extends:
+      file: ./worktimevision_rtsp/docker-compose.yml
+      service: rtsp_servers
 
 volumes:
   postgres_data:

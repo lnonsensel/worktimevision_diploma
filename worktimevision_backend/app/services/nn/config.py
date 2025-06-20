@@ -19,9 +19,3 @@ model_name = 'faster_rcnn.pth'
 
 error_msg = 'NO IMAGE FROM CAMERA'
 
-from app.services.nn.nn_open import open_resnet_model
-import torch
-model = open_resnet_model(model_name, use_v1=False)
-device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-model.to(device)
-model.eval()

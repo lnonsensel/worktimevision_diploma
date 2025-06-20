@@ -7,6 +7,7 @@ import time
 class RTSPClient:
     def __init__(self, url, buffer_size=5):
         self.cap = cv2.VideoCapture(url, cv2.CAP_FFMPEG)
+
         self.buffer = deque(maxlen=buffer_size)
         self.lock = threading.Lock()
         self.running = True

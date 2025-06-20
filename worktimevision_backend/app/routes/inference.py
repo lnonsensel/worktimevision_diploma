@@ -17,6 +17,7 @@ def get_employee_actions(camera_id: int, db: Session = Depends(get_db)):
     if not crud.get_camera(db, camera_id):
         raise HTTPException(status_code=404, detail="Camera not found")
     inference = get_inference()
+    inference.update_visions()
     frame_generator = inference.get_vision(camera_id, True, True)
     return StreamingResponse(
         frame_generator,

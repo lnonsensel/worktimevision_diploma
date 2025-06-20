@@ -79,6 +79,9 @@ def run_server(opt: ServerOptions):
     loop.run()
 
 if __name__ == '__main__':
+    if '.env' in os.listdir('.'):
+        from dotenv import load_dotenv
+        load_dotenv('./.env')
     device_id = os.getenv('DEVICE_ID')
     fps = int(os.getenv('FPS'))
     image_width = int(os.getenv('IMAGE_WIDTH'))
