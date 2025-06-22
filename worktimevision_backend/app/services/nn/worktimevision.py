@@ -20,7 +20,7 @@ class WorkTimeVisionAI:
                  ):
         self.labels_captions = config.labels_captions
         self.colors = config.colors
-        self.model = get_model()
+        self.model, self.device = get_model()
         self.rtsp_url = camera_rtsp
         self.rtsp_client = RTSPClient(camera_rtsp)
         self.score_min = score_min

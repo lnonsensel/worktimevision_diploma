@@ -7,7 +7,7 @@ from app.db.database import get_db
 from app.services.inference_service import get_inference
 router = APIRouter()
 
-@router.post("/cameras/", response_model=schemas.Camera)
+@router.post("/cameras", response_model=schemas.Camera)
 def create_camera(camera: schemas.CameraCreate, db: Session = Depends(get_db)):
     inference = get_inference()
     inference.update_visions()

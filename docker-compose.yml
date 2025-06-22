@@ -10,17 +10,11 @@ services:
       - worktimevision_network
     env_file:
       - "./worktimevision_backend/.env"
-    healthcheck:
-      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:8000/health || exit 1"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
   frontend:
     build: ./worktimevision_frontend
     container_name: worktimevision_frontend
     depends_on:
-      backend:
-        condition: service_healthy
+      - backend
     ports:
       - "8080:80"
     env_file:
