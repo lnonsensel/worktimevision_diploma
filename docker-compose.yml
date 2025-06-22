@@ -3,12 +3,11 @@ services:
     build: ./worktimevision_backend
     container_name: worktimevision_backend
     depends_on:
-      - rtsp_servers
       - db
     ports:
       - "8000:8000"
     networks:
-      - app_network
+      - worktimevision_network
     env_file:
       - "./worktimevision_backend/.env"
     healthcheck:
@@ -16,7 +15,6 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
-      
   frontend:
     build: ./worktimevision_frontend
     container_name: worktimevision_frontend
@@ -30,7 +28,7 @@ services:
     volumes:
       - ./worktimevision_frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro
     networks:
-      - app_network
+      - worktimevision_network
   db:
     image: postgres:14.18
     container_name: postgres_db
@@ -38,17 +36,13 @@ services:
     ports:
       - "5433:5432"
     networks:
-      - app_network
+      - worktimevision_network
     volumes:
       - postgres_data:/var/lib/postgresql/data
-
-  rtsp_servers:
-    extends:
-      file: ./worktimevision_rtsp/docker-compose.yml
-      service: rtsp_servers
 
 volumes:
   postgres_data:
 
 networks:
-  app_network:
+  worktimevision_network:
+    external: true

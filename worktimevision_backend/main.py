@@ -40,7 +40,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Подключение роутеров
 app.include_router(cameras.router, prefix="/api/v1", tags=["Cameras"])
 app.include_router(actions.router, prefix="/api/v1", tags=["Actions"])
 app.include_router(users.router, prefix="/api/v1", tags=["Users"])
