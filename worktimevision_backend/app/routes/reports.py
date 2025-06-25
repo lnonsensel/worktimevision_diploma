@@ -52,9 +52,10 @@ def generate_report(
             name,
             period_start,
             period_end,
-            download_url
+            download_url,
+            filepath,
         )
-        os.rename(os.path.join(SAVEPATH, "example1.pdf"), filepath)
+        # файл уже сохранён по указанному пути
         return {"filename": filename, "download_url": download_url}
     else:
         raise HTTPException(status_code=400, detail="Invalid report type")
