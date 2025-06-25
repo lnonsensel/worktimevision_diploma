@@ -1,25 +1,41 @@
 import React, { useState, useEffect } from 'react';
 import Button from '../common/Button';
 import './EmployeeForm.css';
+import { getCameras } from '../../api/cameras';
 
 const EmployeeForm = ({ onClose, onSubmit, initialData }) => {
   const [formData, setFormData] = useState({
     full_name: '',
     department: '',
     position: '',
-    is_active: true
+    is_active: true,
+    camera_id: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const [cameras, setCameras] = useState([]);
 
-  // Заполнение формы данными при редактировании
+  useEffect(() => {
+    const fetchCameras = async () => {
+      try {
+        const data = await getCameras();
+        setCameras(data);
+      } catch (err) {
+        setCameras([]);
+      }
+    };
+    fetchCameras();
+  }, []);
+
+
   useEffect(() => {
     if (initialData) {
       setFormData({
         full_name: initialData.full_name,
         department: initialData.department,
         position: initialData.position || '',
-        is_active: initialData.is_active
+        is_active: initialData.is_active,
+        camera_id: initialData.camera_id || ''
       });
     }
   }, [initialData]);
@@ -102,6 +118,22 @@ const EmployeeForm = ({ onClose, onSubmit, initialData }) => {
               />
               Активен
             </label>
+          </div>
+          
+          <div className="form-group">
+            <label>Камера</label>
+            <select
+              name="camera_id"
+              value={formData.camera_id}
+              onChange={handleChange}
+              required
+              disabled={isSubmitting}
+            >
+              <option value="">Выберите камеру</option>
+              {cameras.map(cam => (
+                <option key={cam.id} value={cam.id}>{cam.name}</option>
+              ))}
+            </select>
           </div>
           
           <div className="form-actions">

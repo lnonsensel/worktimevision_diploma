@@ -1,10 +1,12 @@
 from fastapi import APIRouter, Depends, HTTPException
+from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 import app.schemas.schemas as schemas
 import app.db.crud as crud
 from app.db.database import get_db
 from app.services.report_service import generate_pdf_report
 from datetime import datetime
+import os
 
 router = APIRouter()
 
@@ -35,19 +37,23 @@ def generate_report(
         request.start_date, 
         request.end_date
     )
-    
     if report_type == "pdf":
-        report_content = generate_pdf_report(report_data)
-        content_type = "application/pdf"
+        from app.services.rps.config import SAVEPATH
         filename = f"report_{datetime.now().strftime('%Y%m%d_%H%M%S')}.pdf"
+        filepath = os.path.join(SAVEPATH, filename)
+        generate_pdf_report(report_data)
+        os.rename(os.path.join(SAVEPATH, "example1.pdf"), filepath)
+        return {"filename": filename, "download_url": f"/api/v1/reports/download/{filename}"}
     else:
         raise HTTPException(status_code=400, detail="Invalid report type")
-    
-    return {
-        "filename": filename,
-        "content": report_content,
-        "content_type": content_type
-    }
+
+@router.get("/reports/download/{filename}")
+def download_report(filename: str):
+    from app.services.rps.config import SAVEPATH
+    filepath = os.path.join(SAVEPATH, filename)
+    if not os.path.exists(filepath):
+        raise HTTPException(status_code=404, detail="File not found")
+    return StreamingResponse(open(filepath, "rb"), media_type="application/pdf", headers={"Content-Disposition": f"attachment; filename={filename}"})
 
 @router.get("/reports/heatmap/{employee_id}")
 def generate_heatmap(
@@ -58,5 +64,3 @@ def generate_heatmap(
     heatmap_data = crud.get_heatmap_data(db, employee_id, date)
     if not heatmap_data:
         raise HTTPException(status_code=404, detail="Heatmap data not available")
-    
-    # Здесь будет преобразование данных в изображ

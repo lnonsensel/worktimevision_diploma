@@ -1,8 +1,8 @@
-# app/main.py - Точка входа в приложение
 import os
 from fastapi import FastAPI, Depends, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
+from app.db.models import *
 from app.db.database import create_db
 from app.services.inference_service import get_inference
 from app.utils.logger import setup_logger
@@ -10,12 +10,12 @@ from app.routes import cameras, employees, reports, actions, users, inference
 
 logger = setup_logger("main")
 
-
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     logger.info("Starting WorkTimeVision backend")
 
     engine = create_db()
+    logger.info(f'Database created, engine: {engine.url}')
     inference = get_inference()
     logger.info("AI models loaded successfully")
     
@@ -30,7 +30,6 @@ app = FastAPI(
     lifespan=lifespan,
     redirect_slashes=False
 )
-
 
 app.add_middleware(
     CORSMiddleware,

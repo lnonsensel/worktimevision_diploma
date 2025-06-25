@@ -19,3 +19,4 @@ model_name = 'faster_rcnn.pth'
 
 error_msg = 'NO IMAGE FROM CAMERA'
 
+SAVES_PATH="app/services/nn/saves"

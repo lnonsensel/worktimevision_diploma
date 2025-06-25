@@ -1,8 +1,10 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from app.schemas import schemas
 from app.db import crud
 from app.db.database import get_db
+from fastapi.security import OAuth2PasswordRequestForm
+from fastapi import Request
 
 router = APIRouter()
 
@@ -23,3 +25,20 @@ def read_user(user_id: int, db: Session = Depends(get_db)):
     if db_user is None:
         raise HTTPException(status_code=404, detail="User not found")
     return db_user
+
+@router.post("/auth/login")
+def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
+    # Примитивная заглушка: ищем пользователя по username
+    user = crud.get_user_by_username(db, form_data.username)
+    if not user or not user.is_active:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
+    # В реальном проекте нужно проверять пароль!
+    return {"access_token": "fake-jwt-token", "token_type": "bearer", "user": {"id": user.id, "username": user.username, "email": user.email, "role": user.role}}
+
+@router.get("/users/me")
+def get_me(request: Request, db: Session = Depends(get_db)):
+    # Примитивная заглушка: всегда возвращаем первого пользователя
+    user = db.query(crud.models.User).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    return {"id": user.id, "username": user.username, "email": user.email, "role": user.role}

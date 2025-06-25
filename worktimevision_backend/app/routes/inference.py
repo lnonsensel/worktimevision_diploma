@@ -8,7 +8,7 @@ from app.services.inference_service import get_inference
 
 router = APIRouter()
 
-@router.post("/inference", response_model=schemas.Action)
+@router.post("/inference", response_model=schemas.Activity)
 def inferences_menu(db: Session = Depends(get_db)):
     return crud.get_cameras(db)
 

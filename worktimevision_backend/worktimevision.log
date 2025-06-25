@@ -4,3 +4,46 @@
 2025-06-22 23:10:51,689 - main - INFO - Starting WorkTimeVision backend
 2025-06-22 23:10:54,101 - main - INFO - AI models loaded successfully
 2025-06-22 23:11:00,926 - main - INFO - Shutting down application
+2025-06-24 03:14:47,161 - report_service - INFO - Generating PDF report
+2025-06-24 03:15:14,669 - report_service - INFO - Generating PDF report
+2025-06-24 03:17:24,582 - report_service - INFO - Generating PDF report
+2025-06-24 03:18:37,105 - report_service - INFO - Generating PDF report
+2025-06-24 03:20:07,797 - report_service - INFO - Generating PDF report
+2025-06-24 03:20:18,704 - report_service - INFO - Generating PDF report
+2025-06-24 03:20:30,932 - report_service - INFO - Generating PDF report
+2025-06-24 03:25:35,518 - report_service - INFO - Generating PDF report
+2025-06-24 03:25:59,416 - report_service - INFO - Generating PDF report
+2025-06-24 03:29:51,154 - report_service - INFO - Generating PDF report
+2025-06-24 03:30:12,005 - report_service - INFO - Generating PDF report
+2025-06-24 03:32:21,500 - report_service - INFO - Generating PDF report
+2025-06-24 03:32:44,353 - report_service - INFO - Generating PDF report
+2025-06-24 03:34:42,660 - report_service - INFO - Generating PDF report
+2025-06-24 03:35:02,043 - report_service - INFO - Generating PDF report
+2025-06-24 06:05:05,110 - main - INFO - Starting WorkTimeVision backend
+2025-06-24 06:05:07,689 - main - INFO - AI models loaded successfully
+2025-06-24 06:16:52,370 - main - INFO - Shutting down application
+2025-06-24 06:17:21,812 - main - INFO - Starting WorkTimeVision backend
+2025-06-24 06:17:45,040 - main - INFO - Starting WorkTimeVision backend
+2025-06-24 06:18:13,442 - main - INFO - AI models loaded successfully
+2025-06-24 06:23:03,606 - main - INFO - Shutting down application
+2025-06-24 06:23:38,267 - main - INFO - Starting WorkTimeVision backend
+2025-06-24 06:24:20,582 - main - INFO - AI models loaded successfully
+2025-06-24 06:25:08,138 - main - INFO - Starting WorkTimeVision backend
+2025-06-24 06:25:08,703 - main - INFO - AI models loaded successfully
+2025-06-24 06:33:24,598 - main - INFO - Starting WorkTimeVision backend
+2025-06-24 06:33:33,062 - main - INFO - AI models loaded successfully
+2025-06-24 06:41:24,936 - main - INFO - Shutting down application
+2025-06-24 06:42:32,231 - main - INFO - Starting WorkTimeVision backend
+2025-06-24 06:42:32,761 - main - INFO - AI models loaded successfully
+2025-06-24 06:44:53,839 - main - INFO - Shutting down application
+2025-06-24 06:50:41,558 - main - INFO - Starting WorkTimeVision backend
+2025-06-24 06:50:43,344 - main - INFO - AI models loaded successfully
+2025-06-24 06:53:14,156 - main - INFO - Starting WorkTimeVision backend
+2025-06-24 06:53:16,781 - main - INFO - AI models loaded successfully
+2025-06-24 06:53:19,089 - main - INFO - Shutting down application
+2025-06-24 06:53:38,670 - main - INFO - Starting WorkTimeVision backend
+2025-06-24 06:53:44,875 - main - INFO - AI models loaded successfully
+2025-06-24 07:34:01,769 - main - INFO - Starting WorkTimeVision backend
+2025-06-24 07:34:12,140 - main - INFO - AI models loaded successfully
+2025-06-24 07:42:47,265 - report_service - INFO - Generating PDF report
+2025-06-24 07:44:52,402 - report_service - INFO - Generating PDF report

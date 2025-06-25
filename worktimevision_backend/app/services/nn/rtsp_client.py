@@ -6,7 +6,10 @@ import time
 
 class RTSPClient:
     def __init__(self, url, buffer_size=5):
-        self.cap = cv2.VideoCapture(url, cv2.CAP_FFMPEG)
+        try:
+            self.cap = cv2.VideoCapture(url, cv2.CAP_FFMPEG)
+        except:
+            self.cap = None
 
         self.buffer = deque(maxlen=buffer_size)
         self.lock = threading.Lock()
@@ -18,7 +21,9 @@ class RTSPClient:
     
     def update_frame(self):
         while self.running:
-            ret, frame = self.cap.read()
+            ret = None
+            if self.cap is not None:
+                ret, frame = self.cap.read()
             if ret:
                 with self.lock:
                     self.buffer.append(frame)
@@ -30,4 +35,5 @@ class RTSPClient:
     def stop(self):
         self.running = False
         self.thread.join()
-        self.cap.release()
+        if self.cap is not None:
+            self.cap.release()

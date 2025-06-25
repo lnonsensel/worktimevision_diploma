@@ -5,8 +5,25 @@ import numpy as np
 from app.services.nn.nn_open import get_model
 from app.services.nn import config
 from app.services.nn.rtsp_client import RTSPClient
+import json
 import albumentations as A
 import time
+import os
+import re
+import json
+from dataclasses import dataclass, field
+
+@dataclass
+class Activity:
+    time_start: int
+    time_end: int = None
+    label: int = 0
+    boxes: list = field(default_factory=list)
+    boxes_filepath: str = ''
+
+def sanitize_filename(filename):
+    # Заменяем все символы, кроме букв, цифр, точки, дефиса и подчёркивания, на "_"
+    return re.sub(r'[^a-zA-Z0-9._-]', '_', filename)
 
 class WorkTimeVisionAI:
     def __init__(self,
@@ -31,7 +48,7 @@ class WorkTimeVisionAI:
 
         self.region_points: list[tuple[tuple[int, int], tuple[int, int]]] = []
         self.heatmap = np.zeros(self.vid_shape[::-1], dtype=np.float32)
-        self.evals = {}
+        self.evals: dict[str, list] = {}
         self.heatmaps = {}
 
     def get_model_eval(self, frame: cv2.typing.MatLike):
@@ -99,7 +116,7 @@ class WorkTimeVisionAI:
         for box, label, score in zip(boxes, labels, scores):
             if score > self.score_min and label in labels_to_show:
                 circle_rad = int(min(box[2] // 2, box[3] // 2) * 0.3)
-                heatmap = cv2.circle(heatmap, ((box[0] + box[2]) // 2, (box[1] + box[3]) // 2), circle_rad, 0.8, -1)
+                heatmap = cv2.circle(heatmap, ((box[0] + box[2]) // 2, (box[1] + box[3]) // 2), circle_rad, 2, -1)
                 heatmap = cv2.GaussianBlur(heatmap, (141, 141), 0)
                 self.heatmap += heatmap
         self.heatmap[self.heatmap > 255] = 255
@@ -109,11 +126,56 @@ class WorkTimeVisionAI:
         frame = cv2.addWeighted(frame, 1, colored_map, 0.6, 0)
         return frame
     
+    def save_boxes(self, activity: Activity):
+        boxes = {'boxes': activity.boxes}
+        # Гарантируем, что директория существует
+        save_dir = os.path.dirname(activity.boxes_filepath)
+        os.makedirs(save_dir, exist_ok=True)
+        # Санитизируем имя файла
+        filename = os.path.basename(activity.boxes_filepath)
+        filename = sanitize_filename(filename)
+        filepath = os.path.join(save_dir, filename)
+        with open(filepath, 'w') as f:
+            json.dump(boxes, f)
+        activity.boxes = []
+        activity.boxes_filepath = filepath
+        return activity.boxes_filepath
+
+    def get_activities(self):
+        activities: list[Activity] = []
+        cur_activity = None
+        change_activity_rate = 0
+        for timest, data  in self.evals.items():
+            data = [(box, label, score) for box, label, score in zip(*data) if score > self.score_min]
+            mean_label = round(np.mean([i for _,i,_ in data])) if len(data) != 0 else 0
+            boxes = [i for i,_,_ in data]
+            if cur_activity is None:
+                cur_activity = Activity(time_start=timest, label=mean_label, boxes=boxes)
+            else:
+                if cur_activity.label == mean_label:
+                    if mean_label != 0:
+                        cur_activity.boxes.extend(data[0])
+                    change_activity_rate = 0
+                elif change_activity_rate >= 10:
+                    cur_activity.time_end = timest
+                    cur_activity.boxes_filepath = f'{config.SAVES_PATH}/{cur_activity.time_start}-{cur_activity.time_end}-{sanitize_filename(self.rtsp_url)}.json'
+                    self.save_boxes(cur_activity)
+                    activities.append(cur_activity)
+                    cur_activity = None
+                else:
+                    change_activity_rate += 1
+        if cur_activity is not None:
+            cur_activity.time_end=timest
+            activities.append(cur_activity)
+        self.evals = {}
+        self.heatmaps = {}
+        return activities
+
     def proceed_frame(self, frame) -> cv2.typing.MatLike:
         boxes, labels, scores = self.get_model_eval(frame)
         cur_time = int(time.time())
         self.evals[cur_time] = [boxes, labels, scores]
-        self.heatmaps[cur_time] = self.heatmap.copy()
+        # self.heatmaps[cur_time] = self.heatmap.copy()
         self.calculate_heatmap(boxes, labels, scores)
         if self.use_heatmap:
             frame = self.draw_heatmap(frame)

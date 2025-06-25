@@ -1,4 +1,3 @@
-# app/schemas/schemas.py - Pydantic схемы для валидации данных
 from pydantic import BaseModel
 from datetime import datetime
 from typing import List, Optional
@@ -11,12 +10,17 @@ class CameraBase(BaseModel):
 class CameraCreate(CameraBase):
     pass
 
+class CameraUpdate(BaseModel):
+    name: Optional[str] = None
+    rtsp_url: Optional[str] = None
+    processing_fps: Optional[int] = None
+    is_active: Optional[bool] = None
+
 class Camera(CameraBase):
     id: int
     is_active: bool
     
-    class Config:
-        orm_mode = True
+    model_config = {"from_attributes": True}
 
 class EmployeeBase(BaseModel):
     full_name: str
@@ -26,95 +30,39 @@ class EmployeeBase(BaseModel):
 class EmployeeCreate(EmployeeBase):
     pass
 
+class EmployeeUpdate(BaseModel):
+    full_name: Optional[str] = None
+    department: Optional[str] = None
+    position: Optional[str] = None
+    is_active: Optional[bool] = None
+
 class Employee(EmployeeBase):
     id: int
     is_active: bool
     
-    class Config:
-        orm_mode = True
+    model_config = {"from_attributes": True}
 
-class ActionBase(BaseModel):
-    timestamp: datetime
-    state: str
-    zone: Optional[str] = None
-    camera_id: int
-    employee_id: int
-
-class ActionCreate(ActionBase):
-    pass
-
-class Action(ActionBase):
-    id: int
-    
-    class Config:
-        orm_mode = True
-
-class ActivityReport(BaseModel):
-    employee_id: int
+class ActivityBase(BaseModel):
     start_time: datetime
     end_time: datetime
-    productive_time: float
-    total_time: float
-    kpi: float
-    activities: List[dict]
+    label: int
+    zones_filepath: str
+    camera_id: int
 
-# Дополнение к app/schemas/schemas.py
+class ActivityCreate(ActivityBase):
+    pass
 
-# ... предыдущие схемы ...
+class ActivityUpdate(BaseModel):
+    start_time: Optional[datetime] = None
+    end_time: Optional[datetime] = None
+    label: Optional[int] = None
+    zones_filepath: Optional[str] = None
+    camera_id: Optional[int] = None
 
-class ReportBase(BaseModel):
-    name: str
-    period_start: datetime
-    period_end: datetime
-    report_type: str  # daily, weekly, monthly
-
-class ReportCreate(ReportBase):
-    generated_by: int  # ID пользователя, сгенерировавшего отчет
-
-class Report(ReportBase):
+class Activity(ActivityBase):
     id: int
-    generated_at: datetime
-    download_url: Optional[str] = None
     
-    class Config:
-        orm_mode = True
-
-class ReportRequest(BaseModel):
-    employee_ids: List[int]
-    start_date: str
-    end_date: str
-    report_format: str = "pdf"  # pdf/csv
-
-class KPIReport(BaseModel):
-    employee_id: int
-    start_date: str
-    end_date: str
-    productive_time: float
-    total_time: float
-    kpi: float
-    trend: str  # up/down/stable
-
-class HeatmapRequest(BaseModel):
-    date: str
-    resolution: str = "hourly"  # hourly/15min
-
-# app/schemas/schemas.py
-# ... предыдущий код ...
-
-class UserBase(BaseModel):
-    username: str
-    email: str
-    role: Optional[str] = "manager"
-
-class UserCreate(UserBase):
-    password: str
-
-class User(UserBase):
-    id: int
-    is_active: bool
-    
-    class Config:
-        orm_mode = True
+    model_config = {"from_attributes": True}
 
 class ReportBase(BaseModel):
     name: str
@@ -125,11 +73,57 @@ class ReportBase(BaseModel):
 class ReportCreate(ReportBase):
     generated_by: int
 
+class ReportUpdate(BaseModel):
+    name: Optional[str] = None
+    period_start: Optional[datetime] = None
+    period_end: Optional[datetime] = None
+    report_type: Optional[str] = None
+    download_url: Optional[str] = None
+
 class Report(ReportBase):
     id: int
     generated_at: datetime
     download_url: Optional[str] = None
-    author: Optional[User] = None
+    author: Optional['User'] = None
     
-    class Config:
-        orm_mode = True
+    model_config = {"from_attributes": True}
+
+class ReportRequest(BaseModel):
+    employee_ids: List[int]
+    start_date: datetime
+    end_date: datetime
+    report_format: str = "pdf"
+
+class KPIReport(BaseModel):
+    employee_id: int
+    start_date: datetime
+    end_date: datetime
+    productive_time: float
+    total_time: float
+    kpi: float
+    trend: str
+
+class HeatmapRequest(BaseModel):
+    date: datetime
+    resolution: str = "hourly"
+
+class UserBase(BaseModel):
+    username: str
+    email: str
+    role: Optional[str] = "manager"
+
+class UserCreate(UserBase):
+    password: str
+
+class UserUpdate(BaseModel):
+    username: Optional[str] = None
+    email: Optional[str] = None
+    password: Optional[str] = None
+    role: Optional[str] = None
+    is_active: Optional[bool] = None
+
+class User(UserBase):
+    id: int
+    is_active: bool
+    
+    model_config = {"from_attributes": True}

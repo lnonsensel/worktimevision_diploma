@@ -21,11 +21,13 @@ def open_resnet_model(
     )
     
     if use_v1:
-        weights = FasterRCNN_ResNet50_FPN_Weights.DEFAULT
-        model = fasterrcnn_resnet50_fpn(weights=weights)
+        # weights = FasterRCNN_ResNet50_FPN_Weights.DEFAULT
+        model = fasterrcnn_resnet50_fpn(weights=None)
     else:
-        weights = FasterRCNN_ResNet50_FPN_V2_Weights.DEFAULT
-        model = fasterrcnn_resnet50_fpn_v2(weights=weights)
+        # weights = FasterRCNN_ResNet50_FPN_V2_Weights.DEFAULT
+        # model = fasterrcnn_resnet50_fpn_v2(weights=weights)
+
+        model = fasterrcnn_resnet50_fpn_v2(weights=None)
     
     in_features = model.roi_heads.box_predictor.cls_score.in_features
     model.roi_heads.box_predictor = (
@@ -39,7 +41,6 @@ def open_resnet_model(
 
     checkpoint = torch.load(model_path, map_location=device)
     model.load_state_dict(checkpoint['model_state_dict'])
-    # model.load_state_dict(checkpoint)
     
     model.to(device)
     return model

@@ -4,6 +4,7 @@ venv/
 versions/
 *.avi
 *pth
+*.pkl
 
 node_modules/
 /.pnp

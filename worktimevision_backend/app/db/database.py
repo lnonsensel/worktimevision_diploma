@@ -3,6 +3,9 @@ from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker, Session
 import os
 from dotenv import load_dotenv
+from app.utils.logger import setup_logger
+
+logger = setup_logger("database")
 
 load_dotenv('.env')
 DATABASE_URL = os.getenv("DATABASE_URL")
@@ -22,23 +25,24 @@ def create_db():
     global engine_backup
     try:
         Base.metadata.create_all(bind=engine)
-        print('Using default database')
+        logger.info('Using default database')
     except Exception as e:
         pass
     try:
         Base.metadata.create_all(bind=engine_backup)
         engine = engine_backup
-        print('Using backup database')
+        logger.info('Using backup database')
     except Exception as e:
         pass
     try:
         Base.metadata.create_all(bind=engine_alter)
         engine = engine_alter
-        print('Using alter database')
+        logger.info('Using alter database')
+        logger.info()
     except Exception as e:
         pass
-    
     SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+    return engine
 
 def get_db():
     db = SessionLocal()

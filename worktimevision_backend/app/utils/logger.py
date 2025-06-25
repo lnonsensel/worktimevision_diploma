@@ -1,4 +1,3 @@
-# app/utils/logger.py - Настройка логгера
 import logging
 
 def setup_logger(name):
@@ -9,12 +8,10 @@ def setup_logger(name):
         '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
     )
     
-    # Консольный обработчик
     ch = logging.StreamHandler()
     ch.setFormatter(formatter)
     logger.addHandler(ch)
-    
-    # Файловый обработчик (в реальной системе - ротация логов)
+
     fh = logging.FileHandler("worktimevision.log")
     fh.setFormatter(formatter)
     logger.addHandler(fh)
