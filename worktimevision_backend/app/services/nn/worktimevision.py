@@ -12,6 +12,9 @@ import os
 import re
 import json
 from dataclasses import dataclass, field
+from app.db.database import get_db
+from app.db.crud import create_activity
+from app.schemas.schemas import ActivityCreate
 
 @dataclass
 class Activity:
@@ -22,12 +25,13 @@ class Activity:
     boxes_filepath: str = ''
 
 def sanitize_filename(filename):
-    # Заменяем все символы, кроме букв, цифр, точки, дефиса и подчёркивания, на "_"
     return re.sub(r'[^a-zA-Z0-9._-]', '_', filename)
 
 class WorkTimeVisionAI:
     def __init__(self,
                  camera_rtsp: str,
+                 camera_id :int,
+                 employee_id: int = None,
                  score_min: float = 70.,
                  video_width: int = 1280,
                  video_height: int = 720,
@@ -36,6 +40,8 @@ class WorkTimeVisionAI:
                  use_boxes: bool = False
                  ):
         self.labels_captions = config.labels_captions
+        self.camera_id = camera_id
+        self.employee_id = employee_id
         self.colors = config.colors
         self.model, self.device = get_model()
         self.rtsp_url = camera_rtsp
@@ -116,7 +122,7 @@ class WorkTimeVisionAI:
         for box, label, score in zip(boxes, labels, scores):
             if score > self.score_min and label in labels_to_show:
                 circle_rad = int(min(box[2] // 2, box[3] // 2) * 0.3)
-                heatmap = cv2.circle(heatmap, ((box[0] + box[2]) // 2, (box[1] + box[3]) // 2), circle_rad, 2, -1)
+                heatmap = cv2.circle(heatmap, ((box[0] + box[2]) // 2, (box[1] + box[3]) // 2), circle_rad, 10, -1)
                 heatmap = cv2.GaussianBlur(heatmap, (141, 141), 0)
                 self.heatmap += heatmap
         self.heatmap[self.heatmap > 255] = 255
@@ -131,7 +137,6 @@ class WorkTimeVisionAI:
         # Гарантируем, что директория существует
         save_dir = os.path.dirname(activity.boxes_filepath)
         os.makedirs(save_dir, exist_ok=True)
-        # Санитизируем имя файла
         filename = os.path.basename(activity.boxes_filepath)
         filename = sanitize_filename(filename)
         filepath = os.path.join(save_dir, filename)
@@ -171,6 +176,29 @@ class WorkTimeVisionAI:
         self.heatmaps = {}
         return activities
 
+    def save_activities(self):
+        activities = self.get_activities()
+        db = next(get_db())
+        activity_creates = []
+        for activity in activities:
+            start_time = activity.time_start
+            end_time = activity.time_end
+            label = activity.label
+            zones_filepath = activity.boxes_filepath
+            camera_id = self.camera_id
+            employee_id = self.employee_id
+            activity_creates.append(ActivityCreate(
+                start_time=start_time,
+                end_time=end_time,
+                label=label,
+                zones_filepath=zones_filepath,
+                camera_id=camera_id,
+                employee_id=employee_id
+            ))
+
+        for activity in activity_creates:
+            create_activity(db, activity)
+
     def proceed_frame(self, frame) -> cv2.typing.MatLike:
         boxes, labels, scores = self.get_model_eval(frame)
         cur_time = int(time.time())
@@ -202,7 +230,8 @@ class WorkTimeVisionAI:
                 frame = cv2.putText(frame, config.error_msg, (100, 100), 
                                 cv2.FONT_HERSHEY_COMPLEX, 1, (0,0,255))
             else:
-                frame = self.proceed_frame(frame)
+                frame = self.proceed_frame(frame)                                                
+                self.save_activities()
 
             _, buffer = cv2.imencode('.jpg', frame, 
                                     [int(cv2.IMWRITE_JPEG_QUALITY), 80])

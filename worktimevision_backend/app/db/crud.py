@@ -1,4 +1,3 @@
-# app/db/crud.py - CRUD операции с базой данных
 from sqlalchemy.orm import Session
 import app.db.models as models
 import app.schemas.schemas as schemas
@@ -134,11 +133,11 @@ def get_report_data(db: Session, employee_ids: list[int], start_date, end_date):
         activities = db.query(models.Activity).filter(
             and_(
                 models.Activity.camera_id == emp.camera_id,
+                models.Activity.employee_id == emp.id,
                 models.Activity.start_time >= start_date,
                 models.Activity.end_time <= end_date
             )
         ).all()
-
         total_time = 0.0
         productive_time = 0.0
         for act in activities:
@@ -152,7 +151,8 @@ def get_report_data(db: Session, employee_ids: list[int], start_date, end_date):
             "productive_time": productive_time,
             "total_time": total_time,
             "kpi": kpi,
-            "activities": activities
+            "activities": activities,
+            "camera_id": emp.camera_id
         })
     return result
 

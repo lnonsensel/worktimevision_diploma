@@ -16,7 +16,6 @@ const ReportGenerator = ({ onClose }) => {
   const [employees, setEmployees] = useState([]);
 
   useEffect(() => {
-    // Загружаем список сотрудников для выбора
     const fetchEmployees = async () => {
       try {
         const data = await getEmployees();

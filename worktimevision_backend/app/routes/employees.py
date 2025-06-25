@@ -1,4 +1,3 @@
-# app/routes/employees.py
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 import app.schemas.schemas as schemas

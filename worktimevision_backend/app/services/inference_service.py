@@ -10,31 +10,13 @@ logger = setup_logger("inference")
 class InferenceService:
     def __init__(self):
         self.visions: dict[int, WorkTimeVisionAI] = {}
+        self.last_update_visions = time.time()
         self.update_visions()
-        self.last_update_visions = None
         self.last_save_activities = None
 
     def save_activities(self):
         for camera_id, vision in self.visions.items():
-            activities = vision.get_activities()
-            db = next(get_db())
-            activity_creates = []
-            for activity in activities:
-                start_time = activity.time_start
-                end_time = activity.time_end
-                label = activity.label
-                zones_filepath = activity.boxes_filepath
-                camera_id = camera_id
-                activity_creates.append(ActivityCreate(
-                    start_time=start_time,
-                    end_time=end_time,
-                    label=label,
-                    zones_filepath=zones_filepath,
-                    camera_id=camera_id
-                ))
-
-            for activity in activity_creates:
-                create_activity(db, activity)
+            vision.save_activities()
 
     def update_visions(self):
         if time.time() - self.last_update_visions < 4:
@@ -44,19 +26,21 @@ class InferenceService:
         self.cameras = {camera.id:camera for camera in cameras}
         for camera in cameras:
             if self.visions.get(camera.id) is None:
-                self.visions[camera.id] = WorkTimeVisionAI(camera.rtsp_url, use_boxes=False, use_heatmap=False)
+                self.visions[camera.id] = WorkTimeVisionAI(camera.rtsp_url, camera.id, use_boxes=False, use_heatmap=False)
             elif camera.rtsp_url != self.visions[camera.id].rtsp_url:
-                self.visions[camera.id] = WorkTimeVisionAI(camera.rtsp_url, use_boxes=False, use_heatmap=False)
+                self.visions[camera.id] = WorkTimeVisionAI(camera.rtsp_url, camera.id, use_boxes=False, use_heatmap=False)
         visions_keys = list(self.visions.keys())
         for vision_key in visions_keys:
             if self.cameras.get(vision_key) is None:
                 self.visions.pop(vision_key)
+        self.last_update_visions = time.time()
 
     def get_camera(self, camera_id: int):
         db = next(get_db())
         return get_camera(db, camera_id)
     
     def get_vision(self, camera_id: int, use_boxes: bool, use_heatmap: bool):
+        self.update_visions()
         camera = self.get_camera(camera_id)
         if camera is None:
             return

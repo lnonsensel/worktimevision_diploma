@@ -22,6 +22,7 @@ class Activity(Base):
     label = Column(Integer, nullable=False)
     zones_filepath = Column(String(150))
     camera_id = Column(Integer, ForeignKey("cameras.id", ondelete="CASCADE"))
+    employee_id = Column(Integer, ForeignKey("employees.id", ondelete="SET NULL"), nullable=True)
     camera = relationship("Camera", back_populates="activities")
 
 class Employee(Base):
@@ -60,11 +61,3 @@ class Report(Base):
     generated_by = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"))
     author = relationship("User", back_populates="reports")
 
-# Action (если требуется отдельная сущность)
-# class Action(Base):
-#     __tablename__ = "actions"
-#     id = Column(Integer, primary_key=True, index=True)
-#     employee_id = Column(Integer, ForeignKey("employees.id", ondelete="CASCADE"))
-#     timestamp = Column(DateTime, nullable=False)
-#     action_type = Column(String(50), nullable=False)
-#     description = Column(String(255))

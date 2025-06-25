@@ -11,7 +11,6 @@ const Cameras = ({title}) => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  // Загрузка списка камер
   const fetchCameras = async () => {
     setIsLoading(true);
     try {
@@ -30,20 +29,17 @@ const Cameras = ({title}) => {
     fetchCameras();
   }, []);
 
-  // Обработка создания/обновления камеры
   const handleSubmitCamera = async (cameraData) => {
     try {
       setIsLoading(true);
       let updatedCameras;
       
       if (currentCamera) {
-        // Редактирование существующей камеры
         const updatedCamera = await updateCamera(currentCamera.id, cameraData);
         updatedCameras = cameras.map(cam => 
           cam.id === currentCamera.id ? updatedCamera : cam
         );
       } else {
-        // Создание новой камеры
         const newCamera = await createCamera(cameraData);
         updatedCameras = [...cameras, newCamera];
       }
@@ -62,7 +58,6 @@ const Cameras = ({title}) => {
     }
   };
 
-  // Удаление камеры
   const handleDeleteCamera = async (id) => {
     if (!window.confirm('Вы уверены, что хотите удалить камеру?')) return;
     

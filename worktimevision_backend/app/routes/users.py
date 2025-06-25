@@ -28,11 +28,9 @@ def read_user(user_id: int, db: Session = Depends(get_db)):
 
 @router.post("/auth/login")
 def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
-    # Примитивная заглушка: ищем пользователя по username
     user = crud.get_user_by_username(db, form_data.username)
     if not user or not user.is_active:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
-    # В реальном проекте нужно проверять пароль!
     return {"access_token": "fake-jwt-token", "token_type": "bearer", "user": {"id": user.id, "username": user.username, "email": user.email, "role": user.role}}
 
 @router.get("/users/me")

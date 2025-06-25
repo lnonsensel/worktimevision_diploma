@@ -48,6 +48,7 @@ class ActivityBase(BaseModel):
     label: int
     zones_filepath: str
     camera_id: int
+    employee_id: Optional[int] = None
 
 class ActivityCreate(ActivityBase):
     pass
@@ -58,6 +59,7 @@ class ActivityUpdate(BaseModel):
     label: Optional[int] = None
     zones_filepath: Optional[str] = None
     camera_id: Optional[int] = None
+    employee_id: Optional[int] = None
 
 class Activity(ActivityBase):
     id: int
@@ -71,7 +73,7 @@ class ReportBase(BaseModel):
     report_type: str
 
 class ReportCreate(ReportBase):
-    generated_by: int
+    generated_by: Optional[int] = None
 
 class ReportUpdate(BaseModel):
     name: Optional[str] = None

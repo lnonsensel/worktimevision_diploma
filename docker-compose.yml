@@ -10,6 +10,8 @@ services:
       - worktimevision_network
     env_file:
       - "./worktimevision_backend/.env"
+    volumes:
+      - ~/Projects/diploma/vids:/app/example_vids
   frontend:
     build: ./worktimevision_frontend
     container_name: worktimevision_frontend

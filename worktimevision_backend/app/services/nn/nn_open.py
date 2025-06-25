@@ -8,7 +8,9 @@ from torchvision.models.detection import (
 )
 from app.services.nn.config import models_path, model_name
 import os
+from app.utils.logger import setup_logger
 
+logger = setup_logger('nn_open')
 def open_resnet_model(
     model_name: str | None = None, 
     use_v1: bool = False,

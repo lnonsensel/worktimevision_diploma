@@ -27,7 +27,7 @@ def read_report(report_id: int, db: Session = Depends(get_db)):
 
 @router.post("/reports/generate/{report_type}")
 def generate_report(
-    report_type: str,  # pdf или csv
+    report_type: str,
     request: schemas.ReportRequest,
     db: Session = Depends(get_db)
 ):
@@ -41,9 +41,21 @@ def generate_report(
         from app.services.rps.config import SAVEPATH
         filename = f"report_{datetime.now().strftime('%Y%m%d_%H%M%S')}.pdf"
         filepath = os.path.join(SAVEPATH, filename)
-        generate_pdf_report(report_data)
+        # Формируем параметры для отчёта
+        name = filename
+        period_start = request.start_date
+        period_end = request.end_date
+        generated_by = 'ltt'
+        download_url = f"/api/v1/reports/download/{filename}"
+        generate_pdf_report(
+            report_data,
+            name,
+            period_start,
+            period_end,
+            download_url
+        )
         os.rename(os.path.join(SAVEPATH, "example1.pdf"), filepath)
-        return {"filename": filename, "download_url": f"/api/v1/reports/download/{filename}"}
+        return {"filename": filename, "download_url": download_url}
     else:
         raise HTTPException(status_code=400, detail="Invalid report type")
 

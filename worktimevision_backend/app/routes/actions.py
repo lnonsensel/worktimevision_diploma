@@ -27,7 +27,7 @@ def get_employee_activity(
     db: Session = Depends(get_db)
 ):
     from datetime import datetime, timedelta
-    now = datetime.utcnow()
+    now = datetime.now()
     if period == "daily":
         start = now.replace(hour=0, minute=0, second=0, microsecond=0)
         end = now
@@ -40,16 +40,15 @@ def get_employee_activity(
     else:
         start = now - timedelta(days=1)
         end = now
-    # Получаем активности сотрудника
     activities = db.query(crud.models.Activity).filter(
         crud.models.Activity.start_time >= start,
         crud.models.Activity.end_time <= end
     ).all()
-    # TODO: если появится связь Activity <-> Employee, добавить фильтр по employee_id
     total_time = 0.0
     productive_time = 0.0
     for act in activities:
-        duration = (act.end_time - act.start_time).total_seconds() / 3600.0
+        print(act.end_time, act.start_time)
+        duration = (act.end_time - act.start_time).total_seconds() / 60
         total_time += duration
         if act.label in [1, 2]:
             productive_time += duration

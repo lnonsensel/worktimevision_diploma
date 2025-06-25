@@ -9,7 +9,7 @@ def render_mermaid_to_image(mermaid_code: str, output_path: str = "gantt.png"):
     
     try:
         subprocess.run(
-            ["mmdc", "-i", temp_mmd, "-o", output_path],
+            ["mmdc", "--puppeteerConfigFile", "/app/puppeteer-config.json", "-i", temp_mmd, "-o", output_path],
             check=True,
             capture_output=True
         )

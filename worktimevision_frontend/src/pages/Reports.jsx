@@ -8,11 +8,10 @@ const Reports = ({title}) => {
   const [activeTab, setActiveTab] = useState('heatmap');
   const [showGenerator, setShowGenerator] = useState(false);
 
-  // Заглушка данных для тепловой карты
   const heatmapData = [
-    { x: 100, y: 200, duration: 120, activity: "working" },
-    { x: 300, y: 150, duration: 90, activity: "meeting" },
-    { x: 200, y: 300, duration: 60, activity: "break" },
+    // { x: 100, y: 200, duration: 120, activity: "working" },
+    // { x: 300, y: 150, duration: 90, activity: "meeting" },
+    // { x: 200, y: 300, duration: 60, activity: "break" },
   ];
 
   return (

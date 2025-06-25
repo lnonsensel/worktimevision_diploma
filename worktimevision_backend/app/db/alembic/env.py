@@ -1,4 +1,3 @@
-# alembic/env.py
 import os
 import sys
 from logging.config import fileConfig
@@ -43,7 +42,6 @@ def run_migrations_online():
     connectable = config.attributes.get("connection", None)
     
     if connectable is None:
-        # Создаем соединение с базой данных
         try:
             connectable = create_engine(
                 DATABASE_URL,
